@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GM Marketing | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">GM MARKETING</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a class="active" href="admin.html">Admin</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section id="adminLogin" class="login-box">
+      <p class="eyebrow">Secure admin access</p>
+      <h1>Admin Login</h1>
+      <label>Username</label>
+      <input id="adminUsername" placeholder="Enter username">
+      <label>Password</label>
+      <input id="adminPassword" type="password" placeholder="Enter password">
+      <button class="gold-btn full-width" onclick="adminLogin()">Login</button>
+      <p class="error" id="loginError"></p>
+      <p class="hint">Username: admin | Password: gm123</p>
+    </section>
+    <section id="adminDashboard" class="hidden">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2>Admin Dashboard</h2>
+          <p>Add products, edit product details, and track customer carts with paid amount and balance.</p>
+        </div>
+        <button onclick="adminLogout()">Logout</button>
+      </div>
+      <div class="admin-area">
+        <div class="panel">
+          <h2 id="productFormTitle">Add Product</h2>
+          <form class="form-grid" onsubmit="saveProduct(event)">
+            <input type="hidden" id="productId">
+            <div><label>Product Name</label><input id="productName" required></div>
+            <div><label>Category</label><input id="productCategory" required></div>
+            <div><label>Price</label><input id="productPrice" type="number" min="0" required></div>
+            <div><label>Stock</label><input id="productStock" type="number" min="0" required></div>
+            <div class="full"><label>Image URL</label><input id="productImage" placeholder="Paste image URL"></div>
+            <div class="full"><label>Description</label><textarea id="productDescription" required></textarea></div>
+            <button class="gold-btn full" type="submit">Save Product</button>
+            <button class="full" type="button" onclick="clearProductForm()">Clear Form</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Product List</h2>
+          <div class="admin-product-list" id="adminProductList"></div>
+        </div>
+      </div>
+      <div class="section-title">
+        <div>
+          <h2>Customer Cart Activity</h2>
+          <p>View products added by each customer, amount paid and remaining balance.</p>
+        </div>
+      </div>
+      <div class="orders" id="orderList"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

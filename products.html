@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GM Marketing | Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">GM MARKETING</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="products.html">Products</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="section-title">
+      <div>
+        <p class="eyebrow">Product showcase</p>
+        <h2>Products</h2>
+        <p>Search products, add them to cart, then submit customer payment details to admin.</p>
+      </div>
+      <div class="filters">
+        <input id="searchInput" placeholder="Search product" oninput="renderProducts()">
+        <select id="categoryFilter" onchange="renderProducts()"></select>
+      </div>
+    </section>
+    <section class="product-grid" id="productGrid"></section>
+    <section class="cart-area">
+      <div class="panel">
+        <h2>Customer Details</h2>
+        <form class="form-grid" onsubmit="saveCustomer(event)">
+          <div><label>Customer Name</label><input id="customerName" required></div>
+          <div><label>Phone Number</label><input id="customerPhone" required></div>
+          <div class="full"><label>Address / Note</label><textarea id="customerAddress"></textarea></div>
+          <button class="gold-btn full" type="submit">Save Customer Details</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Cart</h2>
+        <div class="cart-list" id="cartList"></div>
+        <div class="summary">
+          <div><span>Total Items</span><strong id="cartItems">0</strong></div>
+          <div><span>Total Amount</span><strong id="cartTotal">Rs 0</strong></div>
+        </div>
+        <label>Amount Given By Customer</label>
+        <input id="amountPaid" type="number" min="0" placeholder="Enter paid amount">
+        <label>Payment Note</label>
+        <input id="paymentNote" placeholder="Cash, UPI, partial payment...">
+        <button class="gold-btn full-width" onclick="submitCart()">Submit Cart To Admin</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
